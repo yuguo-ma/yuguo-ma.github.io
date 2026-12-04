@@ -345,14 +345,24 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
 
 <script>
 // the game loads only when asked, so the page itself stays light
+const box = document.getElementById('game'), poster = [...box.childNodes];
+let io = null;
 document.getElementById('start').addEventListener('click', () => {
-  const box = document.getElementById('game');
   const f = document.createElement('iframe');
   f.src = 'lair/'; f.title = 'Yuguo’s Lair'; f.allow = 'fullscreen; autoplay';
   box.replaceChildren(f);
   f.addEventListener('load', () => f.focus());
   // tell the game when it is scrolled out of view, so it stops drawing (and goes quiet) until it is back
-  new IntersectionObserver(([en]) => { if (f.contentWindow) f.contentWindow.postMessage(en.isIntersecting ? 'lair:visible' : 'lair:hidden', '*'); }, { threshold: 0.05 }).observe(f);
+  io = new IntersectionObserver(([en]) => { if (f.contentWindow) f.contentWindow.postMessage(en.isIntersecting ? 'lair:visible' : 'lair:hidden', '*'); }, { threshold: 0.05 });
+  io.observe(f);
+});
+// Quit game: close it and put the picture and the Start button back
+addEventListener('message', e => {
+  const f = box.querySelector('iframe');
+  if (e.data !== 'lair:quit' || !f || e.source !== f.contentWindow) return;
+  if (io) io.disconnect();
+  box.replaceChildren(...poster);
+  document.getElementById('start').focus({ preventScroll: true });
 });
 // the public visit count, from GoatCounter (it updates every few hours); if it can't be read, nothing shows
 fetch('https://yuguo-ma.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {

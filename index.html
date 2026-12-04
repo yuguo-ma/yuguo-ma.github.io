@@ -132,6 +132,8 @@ nav a.here{color:var(--ink);text-decoration:underline;text-decoration-color:var(
 .note{margin:10px 0 0;font-size:14.5px;color:var(--muted)}
 
 /* teaching, cv */
+.cvline{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+#cvdate{font:500 13px var(--mono);color:var(--rust)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}
 .cols h3{font:600 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .cols .list+h3{margin-top:40px}
@@ -351,7 +353,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
   <div class="wrap">
     <div class="split">
       <div><h2>CV</h2></div>
-      <div><a class="btn" href="Yuguo_Ma_CV.pdf" data-goatcounter-click="cv" data-goatcounter-title="CV" target="_blank" rel="noopener">Full CV (PDF) <span aria-hidden="true">↗&#xFE0E;</span></a></div>
+      <div class="cvline"><a class="btn" href="Yuguo_Ma_CV.pdf" data-goatcounter-click="cv" data-goatcounter-title="CV" target="_blank" rel="noopener">Full CV (PDF) <span aria-hidden="true">↗&#xFE0E;</span></a><time id="cvdate" hidden></time></div>
     </div>
     <div class="cols">
       <div>
@@ -500,6 +502,14 @@ if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches
     });
   });
 }
+// the CV's date: when the PDF last changed on GitHub, as month and year in Adelaide time; if GitHub doesn't answer, nothing shows
+fetch('https://api.github.com/repos/yuguo-ma/yuguo-ma.github.io/commits?path=Yuguo_Ma_CV.pdf&per_page=1').then(r => r.ok ? r.json() : null).then(c => {
+  if (!c || !c[0]) return;
+  const [m, y] = new Date(c[0].commit.committer.date).toLocaleDateString('en-US', { timeZone: 'Australia/Adelaide', month: 'numeric', year: 'numeric' }).split('/');
+  const el = document.getElementById('cvdate');
+  el.textContent = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y;
+  el.dateTime = y + '-' + m.padStart(2, '0'); el.hidden = false;
+}).catch(() => {});
 // the public visit count, from GoatCounter (it updates every few hours); if it can't be read, nothing shows
 fetch('https://yuguo-ma.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {
   if (!d || !d.count) return;

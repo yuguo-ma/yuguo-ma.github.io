@@ -351,6 +351,8 @@ document.getElementById('start').addEventListener('click', () => {
   f.src = 'workshop/'; f.title = 'Yuguo’s Lair'; f.allow = 'fullscreen; autoplay';
   box.replaceChildren(f);
   f.addEventListener('load', () => f.focus());
+  // tell the game when it is scrolled out of view, so it stops drawing (and goes quiet) until it is back
+  new IntersectionObserver(([en]) => { if (f.contentWindow) f.contentWindow.postMessage(en.isIntersecting ? 'lair:visible' : 'lair:hidden', '*'); }, { threshold: 0.05 }).observe(f);
 });
 // the public visit count, from GoatCounter (it updates every few hours); if it can't be read, nothing shows
 fetch('https://yuguo-ma.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {

@@ -132,7 +132,7 @@ nav a.here{color:var(--ink);text-decoration:underline;text-decoration-color:var(
 .note{margin:10px 0 0;font-size:14.5px;color:var(--muted)}
 
 /* teaching, cv */
-.cvline{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.cvline{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:16px}
 #cvdate{font:500 13px var(--mono);color:var(--rust)}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}
 .cols h3{font:600 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
@@ -162,6 +162,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
 @media (max-width:900px){
   .hero .wrap,.news .wrap,.split,.cols{grid-template-columns:1fr;gap:36px}
   .cards{grid-template-columns:1fr}
+  .cvline{justify-content:flex-start}
   .photo{max-width:420px}
   section{padding:72px 0}
   .wrap{padding:0 22px}

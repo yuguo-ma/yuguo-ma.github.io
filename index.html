@@ -138,7 +138,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
   <div class="wrap">
     <a class="brand" href="#about"><span class="mono">YM</span><span><b>Yuguo Ma</b><small>PhD Graduate in Economics and Econometrics</small></span></a>
     <nav>
-      <a href="#about">About</a><a href="#research">Research</a><a href="#workshop">Workshop</a><a href="#papers">Papers</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a><a class="boxed" href="Yuguo_Ma_CV.pdf" data-goatcounter-click="cv" data-goatcounter-title="CV" target="_blank" rel="noopener">CV</a>
+      <a href="#about">About</a><a href="#research">Research</a><a href="#workshop">Game</a><a href="#papers">Papers</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a><a class="boxed" href="Yuguo_Ma_CV.pdf" data-goatcounter-click="cv" data-goatcounter-title="CV" target="_blank" rel="noopener">CV</a>
     </nav>
   </div>
 </header>
@@ -198,11 +198,11 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
 <section id="workshop">
   <div class="wrap">
     <div class="split">
-      <div><p class="label">The Workshop</p><h2>Tired of reading?</h2></div>
-      <p>Same here. Come and explore my workshop instead.</p>
+      <div><p class="label">Yuguo’s Lair</p><h2>Tired of reading?</h2></div>
+      <p>Same here. Come and explore my lair instead.</p>
     </div>
     <div class="game" id="game">
-      <img src="assets/workshop.jpg" alt="The Workshop: a night-time lab with glowing machines and Dr Ma standing in a pool of golden light">
+      <img src="assets/workshop.jpg" alt="A night-time room with glowing machines and Dr Ma standing in a pool of golden light">
       <button class="start" id="start" type="button" data-goatcounter-click="game-start" data-goatcounter-title="Start the game"><span>Start the game</span><small>Best on a computer, with sound on</small></button>
     </div>
     <div class="gamebar"><span>Walk with WASD, the arrow keys or a click on the floor. Press E to talk or use things. Esc opens the menu.</span><a href="workshop/" target="_blank" rel="noopener" data-goatcounter-click="game-full-window" data-goatcounter-title="Open the game in a full window">Open in a full window ↗</a></div>
@@ -341,17 +341,22 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
 </section>
 </main>
 
-<footer><div class="wrap">© 2026 Yuguo Ma</div></footer>
+<footer><div class="wrap">© 2026 Yuguo Ma<span id="visits" hidden></span></div></footer>
 
 <script>
 // the game loads only when asked, so the page itself stays light
 document.getElementById('start').addEventListener('click', () => {
   const box = document.getElementById('game');
   const f = document.createElement('iframe');
-  f.src = 'workshop/'; f.title = 'The Workshop'; f.allow = 'fullscreen; autoplay';
+  f.src = 'workshop/'; f.title = 'Yuguo’s Lair'; f.allow = 'fullscreen; autoplay';
   box.replaceChildren(f);
   f.addEventListener('load', () => f.focus());
 });
+// the public visit count, from GoatCounter (it updates every few hours); if it can't be read, nothing shows
+fetch('https://yuguo-ma.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {
+  if (!d || !d.count) return;
+  const el = document.getElementById('visits'); el.textContent = ' · ' + d.count + (d.count === '1' ? ' visit' : ' visits'); el.hidden = false;
+}).catch(() => {});
 </script>
 <!-- visit counts: GoatCounter, no cookies -->
 <script data-goatcounter="https://yuguo-ma.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

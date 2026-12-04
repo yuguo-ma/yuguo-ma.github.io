@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yuguo Ma · PhD in Economics and Econometrics, Adelaide University</title>
-<meta name="description" content="Yuguo Ma, PhD graduate in economics and econometrics, Adelaide University. Identification-robust inference, instrumental variables, high-dimensional methods and machine learning for causal inference.">
+<meta name="description" content="Yuguo Ma, PhD graduate in economics and econometrics, Adelaide University. Identification-robust inference, instrumental variables, high-dimensional methods, machine learning for causal inference and policy evaluation.">
 <style>
 @font-face{font-family:Newsreader;font-weight:400;font-style:normal;font-display:swap;src:url(assets/fonts/newsreader-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Newsreader;font-weight:500;font-style:normal;font-display:swap;src:url(assets/fonts/newsreader-latin-500-normal.woff2) format("woff2")}
@@ -83,7 +83,7 @@ nav a.boxed{border:1px solid var(--line);border-radius:6px;padding:7px 14px;back
 .game img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.72)}
 .game .start{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:none;border:0;cursor:pointer;color:#fff;font:inherit}
 .game .start span{font:600 16px var(--sans);background:var(--green);color:#f4f1e9;border-radius:8px;padding:15px 26px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.game .start small{font-size:13.5px;color:rgba(255,255,255,.85)}
+.game .start small{font-size:13.5px;color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .game iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .gamebar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;font-size:14px;color:var(--muted)}
 .gamebar a{font-weight:500;color:var(--ink)}
@@ -150,7 +150,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
       <p class="label">School of Economics · Adelaide University</p>
       <h1>Yuguo Ma</h1>
       <p class="tags">Econometrics · Causal inference · Machine learning</p>
-      <p class="lede">I am a PhD graduate in economics and econometrics from Adelaide University. I work on econometric methods for causal inference, and above all on inference itself: tests and confidence intervals for causal effects that hold up in the kind of data applied researchers actually have. So far that has meant instrumental variables with weak identification and high-dimensional data, often with machine learning doing part of the estimation.</p>
+      <p class="lede">I am a PhD graduate in economics and econometrics from Adelaide University. I work on econometric theory for causal inference, mostly with instrumental variables. My recent work is on weak instruments, many instruments and machine learning. I am also interested in policy evaluation when effects change over time and differ across regions.</p>
       <div class="buttons">
         <a class="btn dark" href="#research">View research <span aria-hidden="true">→</span></a>
         <a class="btn" href="Yuguo_Ma_CV.pdf" target="_blank" rel="noopener">Academic CV <span aria-hidden="true">↗</span></a>
@@ -184,13 +184,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
   <div class="wrap">
     <div class="split">
       <div><p class="label">Research</p><h2>Research interests</h2></div>
-      <p>Applied work in economics leans on assumptions that often hold only roughly: instruments weaker than hoped, more controls than a textbook model allows, functional forms nobody knows in advance. I study what happens to inference when these assumptions are stretched, and develop procedures that stay valid when they are. Instrumental variables have been my main testing ground so far, but the questions are wider than any one model, and I intend to keep following them.</p>
+      <p>I am interested in when standard inference goes wrong in applied work, and how to fix it. Most of my work so far is on instrumental variables.</p>
     </div>
     <div class="cards">
-      <article class="card"><h3>Identification-robust inference</h3><p>Tests and confidence sets that stay valid however weak identification turns out to be. A theme in my work is that robustness belongs to the whole procedure, including every step taken before the test, and not to the test statistic alone.</p></article>
-      <article class="card"><h3>Machine learning for causal inference</h3><p>Machine learners are good at prediction, and causal questions contain plenty of prediction problems: controls, nuisance functions, first stages. I work on using them for those parts while keeping inference on the causal parameter valid.</p></article>
-      <article class="card"><h3>High-dimensional methods</h3><p>Many controls, many instruments and data-driven selection can change how familiar procedures behave, sometimes badly. I study when the usual tools still work, when they do not, and what to use instead.</p></article>
-      <article class="card"><h3>Applied work</h3><p>During my Honours year and as a research assistant, I worked on applied projects: pricing efficiency in Australian water markets, agricultural policy, and household food waste.</p></article>
+      <article class="card"><h3>Identification-robust inference</h3><p>Tests and confidence sets that remain valid whether instruments are strong or weak.</p></article>
+      <article class="card"><h3>Machine learning for causal inference</h3><p>Using machine learning for the parts of a causal model that are just prediction, while keeping inference valid.</p></article>
+      <article class="card"><h3>High-dimensional methods</h3><p>Models with many instruments or many controls, and inference after selecting them with the lasso.</p></article>
+      <article class="card"><h3>Policy evaluation</h3><p>Effects of policies that change over time and differ across regions, and data-driven ways to design better policies, with environmental and energy policy as the main application.</p></article>
     </div>
   </div>
 </section>
@@ -198,14 +198,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
 <section id="workshop">
   <div class="wrap">
     <div class="split">
-      <div><p class="label">The Workshop</p><h2>A game about my work</h2></div>
-      <p>Walk around my workshop, talk to me, and try the machines. Each machine lets you play with one idea from econometrics. It runs in your browser and works best on a computer.</p>
+      <div><p class="label">The Workshop</p><h2>Tired of reading?</h2></div>
+      <p>Same here. Come and explore my workshop instead.</p>
     </div>
     <div class="game" id="game">
       <img src="assets/workshop.jpg" alt="The Workshop: a night-time lab with glowing machines and Dr Ma standing in a pool of golden light">
-      <button class="start" id="start" type="button"><span>Start the game</span><small>Sound on, if you like</small></button>
+      <button class="start" id="start" type="button"><span>Start the game</span><small>Best on a computer, with sound on</small></button>
     </div>
-    <div class="gamebar"><span>Click the floor to walk. Esc opens the menu.</span><a href="workshop/" target="_blank" rel="noopener">Open in a full window ↗</a></div>
+    <div class="gamebar"><span>Walk with WASD, the arrow keys or a click on the floor. Press E to talk or use things. Esc opens the menu.</span><a href="workshop/" target="_blank" rel="noopener">Open in a full window ↗</a></div>
   </div>
 </section>
 
@@ -219,7 +219,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
       <div>
         <h4><a href="https://doi.org/10.1016/j.econlet.2025.112702" target="_blank" rel="noopener">Inference with Many Instruments: When Is Anderson–Rubin Test Still Useful?</a></h4>
         <p class="who">With Firmin Doko Tchatoka · <i>Economics Letters</i> 257 (2025), 112702 · <a href="https://doi.org/10.1016/j.econlet.2025.112702" target="_blank" rel="noopener">doi:10.1016/j.econlet.2025.112702</a></p>
-        <p>With many instruments, the Anderson–Rubin test can over-reject. We show that the distortion comes from the critical values rather than from the statistic. The exact F distribution describes it at every sample size and number of instruments, and recovers the Anatolyev–Gospodinov correction.</p>
+        <p>We show that the over-rejection of the Anderson–Rubin test with many instruments comes from the critical values, not the statistic. The exact F distribution characterizes the distortion and recovers the Anatolyev–Gospodinov correction.</p>
       </div>
     </article>
 
@@ -229,7 +229,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
       <div>
         <h4>Identification-Robust Inference for Double/Debiased Machine Learning</h4>
         <p class="who">With Firmin Doko Tchatoka</p>
-        <p>We propose double/debiased machine learning versions of the Anderson–Rubin, LM and CLR tests for a partially linear IV model. Machine learners handle the covariates, and the tests have correct size whether the instruments are weak or strong. They are easy to implement. An application to Card's college-proximity instruments revisits the return to schooling.</p>
+        <p>We propose double/debiased machine learning versions of the Anderson–Rubin, LM and CLR tests for the partially linear IV model. Machine learners handle the covariates, and the tests have correct size whether identification is weak or strong. We apply them to Card’s college-proximity instruments for the return to schooling.</p>
         <p class="talks">Presented at ANZESG 2023 (poster), ANZESG 2024, the Africa Meeting of the Econometric Society 2024 (invited session, remote), ACE 2024, ESAM 2024 and ESAM 2026.</p>
       </div>
     </article>
@@ -238,7 +238,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
       <div>
         <h4>Inference in High-Dimensional IV Regression after Lasso Selection</h4>
         <p class="who">With Firmin Doko Tchatoka</p>
-        <p>Choosing instruments with the lasso and then testing on the same sample can go badly wrong: with weak instruments, the Anderson–Rubin, LM and CLR tests reject a true null with probability approaching one. Selecting on one subsample and testing on the other restores valid inference, without needing the selection to be right.</p>
+        <p>A common practice is to select instruments with the lasso and then test on the same sample. We show that with weak instruments this can make the AR, LM and CLR tests reject a true null with probability approaching one. Selecting on one subsample and testing on the other gives valid inference, even if the selection is wrong.</p>
         <p class="talks">Presented at the Econometric Society World Congress 2025, Seoul.</p>
       </div>
     </article>

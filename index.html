@@ -85,7 +85,6 @@ nav a.boxed{border:1px solid var(--line);border-radius:6px;padding:7px 14px;back
 .game .start span{font:600 16px var(--sans);background:var(--green);color:#f4f1e9;border-radius:8px;padding:15px 26px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .game .start small{font-size:13.5px;color:rgba(255,255,255,.92);text-shadow:0 1px 6px rgba(0,0,0,.9)}
 .game iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.game:fullscreen{aspect-ratio:auto;width:100%;height:100%;border:0;border-radius:0;margin:0}.game:-webkit-full-screen{aspect-ratio:auto;width:100%;height:100%;border:0;border-radius:0;margin:0}
 .gamebar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;font-size:14px;color:var(--muted)}
 .gamebar a{font-weight:500;color:var(--ink)}
 
@@ -206,7 +205,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
       <img src="assets/lair.jpg" alt="A night-time room with glowing machines and Dr Ma standing in a pool of golden light">
       <button class="start" id="start" type="button" data-goatcounter-click="game-start" data-goatcounter-title="Start the game"><span>Start the game</span><small>Best on a computer, with sound on</small></button>
     </div>
-    <div class="gamebar"><span>Walk with WASD, the arrow keys or a click on the floor. Press E to talk or use things. Esc opens the menu.</span><a href="lair/" id="full" data-goatcounter-click="game-full-screen" data-goatcounter-title="Play full screen">Play full screen ⤢</a></div>
+    <div class="gamebar"><span>Walk with WASD, the arrow keys or a click on the floor. Press E to talk or use things. Esc opens the menu.</span><a href="lair/" target="_blank" id="newtab" data-goatcounter-click="game-new-tab" data-goatcounter-title="Open the game in a new tab">Open in a new tab ↗</a></div>
   </div>
 </section>
 
@@ -359,20 +358,16 @@ const startGame = () => {
   io.observe(f);
 };
 document.getElementById('start').addEventListener('click', startGame);
-// full screen: the same game, in the same page, filling the screen; where a browser can't do that (iPhone), the game opens in this tab instead
-const fsOK = document.fullscreenEnabled || document.webkitFullscreenEnabled;
-document.getElementById('full').addEventListener('click', e => {
-  if (!fsOK) return;   // follow the link
-  e.preventDefault(); startGame();
-  (box.requestFullscreen || box.webkitRequestFullscreen).call(box);
+// a new tab for the game, opened by the page so that the game's Quit button can close it again
+document.getElementById('newtab').addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;   // the browser's own ways of opening links still work
+  if (window.open('lair/', '_blank')) e.preventDefault();
 });
-const leaveFull = () => { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); };
 // Quit game: close it and put the picture and the Start button back
 addEventListener('message', e => {
   const f = box.querySelector('iframe');
   if (e.data !== 'lair:quit' || !f || e.source !== f.contentWindow) return;
   if (io) io.disconnect();
-  leaveFull();
   box.replaceChildren(...poster);
   document.getElementById('start').focus({ preventScroll: true });
 });

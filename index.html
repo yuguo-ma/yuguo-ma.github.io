@@ -511,10 +511,10 @@ fetch('https://api.github.com/repos/yuguo-ma/yuguo-ma.github.io/commits?path=Yug
   el.textContent = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y;
   el.dateTime = y + '-' + m.padStart(2, '0'); el.hidden = false;
 }).catch(() => {});
-// the public visit count, from GoatCounter (it updates every few hours); if it can't be read, nothing shows
-fetch('https://yuguo-ma.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {
+// the public visit count: visits to this page from GoatCounter, without clicks (it updates every few hours); if it can't be read, nothing shows
+fetch('https://yuguo-ma.goatcounter.com/counter/%2F.json').then(r => r.ok ? r.json() : null).then(d => {
   if (!d || !d.count) return;
-  const el = document.getElementById('visits'); el.textContent = ' · ' + d.count + (d.count === '1' ? ' visit' : ' visits'); el.hidden = false;
+  const el = document.getElementById('visits'); el.textContent = ' · ' + d.count + (d.count === '1' ? ' visit' : ' visits') + ' since Dec 2026'; el.hidden = false;
 }).catch(() => {});
 </script>
 <!-- visit counts: GoatCounter, no cookies -->

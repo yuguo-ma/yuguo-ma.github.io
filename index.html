@@ -251,7 +251,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13.5px;col
       <p>Same here. Come and explore my lair instead.</p>
     </div>
     <div class="game" id="game">
-      <img src="assets/lair.jpg" alt="A night-time room with glowing machines and Dr Ma standing in a pool of golden light">
+      <img src="assets/lair.jpg" loading="lazy" decoding="async" alt="A night-time room with glowing machines and Dr Ma standing in a pool of golden light">
       <img class="later" data-src="assets/lair-lab.jpg" alt="">
       <img class="later" data-src="assets/lair-acc.jpg" alt="">
       <button class="start" id="start" type="button" data-goatcounter-click="game-start" data-goatcounter-title="Start the game"><span>Start the game</span><small>Best on a computer, with sound on</small></button>
@@ -482,12 +482,13 @@ const spy = () => {
 addEventListener('scroll', () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }, { passive: true });
 spy();
 
-// the poster slowly moves through the three rooms; it rests while off screen, and stays on the Office if the device asks for less motion
+// the poster slowly moves through the three rooms; it rests while off screen, and stays on the Office if the device asks for less motion.
+// The pictures load only when someone scrolls to the game, so the page itself (and any link preview made from it) stays light.
 const slides = [...box.querySelectorAll('img')];
 if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let cur = 0, seen = false;
-  new IntersectionObserver(([en]) => { seen = en.isIntersecting; }, { threshold: 0.3 }).observe(box);
-  addEventListener('load', () => {
+  let cur = 0, seen = false, asked = false;
+  new IntersectionObserver(([en]) => { seen = en.isIntersecting; if (seen && !asked) { asked = true; loadLater(); } }, { threshold: 0.3 }).observe(box);
+  const loadLater = () => {
     const later = slides.slice(1);
     later.forEach(im => { im.src = im.dataset.src; });
     Promise.all(later.map(im => im.decode().catch(() => null))).then(() => {
@@ -501,7 +502,7 @@ if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches
         cur = next;
       }, 7000);
     });
-  });
+  };
 }
 // the CV's date: when the PDF last changed on GitHub, as month and year in Adelaide time; if GitHub doesn't answer, nothing shows
 fetch('https://api.github.com/repos/yuguo-ma/yuguo-ma.github.io/commits?path=Yuguo_Ma_CV.pdf&per_page=1').then(r => r.ok ? r.json() : null).then(c => {

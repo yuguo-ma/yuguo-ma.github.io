@@ -854,7 +854,7 @@
       <nav>
         <a href="#about">About</a><a href="#research">Research</a><a href="#papers">Papers</a><a
           href="#teaching">Teaching</a><a href="#contact">Contact</a><button class="menub" id="menub" type="button"
-          aria-expanded="false" aria-controls="menu">Menu</button><a class="boxed" href="Yuguo_Ma_CV.pdf"
+          aria-expanded="false" aria-controls="menu">Menu</button><a class="boxed" href="CV/Yuguo_Ma_CV.pdf"
           data-goatcounter-click="cv" data-goatcounter-title="CV" target="_blank" rel="noopener">CV</a>
       </nav>
     </div>
@@ -875,7 +875,7 @@
             change over time and differ across regions.</p>
           <div class="buttons">
             <a class="btn dark" href="#research">View research <span aria-hidden="true">→</span></a>
-            <a class="btn" href="Yuguo_Ma_CV.pdf" data-goatcounter-click="cv" data-goatcounter-title="CV"
+            <a class="btn" href="CV/Yuguo_Ma_CV.pdf" data-goatcounter-click="cv" data-goatcounter-title="CV"
               target="_blank" rel="noopener">Curriculum vitae <span aria-hidden="true">↗&#xFE0E;</span></a>
           </div>
           <div class="meta">
@@ -1103,7 +1103,7 @@
           <div>
             <h2>CV</h2>
           </div>
-          <div class="cvline"><a class="btn" href="Yuguo_Ma_CV.pdf" data-goatcounter-click="cv"
+          <div class="cvline"><a class="btn" href="CV/Yuguo_Ma_CV.pdf" data-goatcounter-click="cv"
               data-goatcounter-title="CV" target="_blank" rel="noopener">Full CV (PDF) <span
                 aria-hidden="true">↗&#xFE0E;</span></a><time id="cvdate" hidden></time></div>
         </div>
@@ -1268,7 +1268,7 @@
       };
     }
     // the CV's date: when the PDF last changed on GitHub, as month and year in Adelaide time; if GitHub doesn't answer, nothing shows
-    fetch('https://api.github.com/repos/yuguo-ma/yuguo-ma.github.io/commits?path=Yuguo_Ma_CV.pdf&per_page=1').then(r => r.ok ? r.json() : null).then(c => {
+    fetch('https://api.github.com/repos/yuguo-ma/yuguo-ma.github.io/commits?path=CV/Yuguo_Ma_CV.pdf&per_page=1').then(r => r.ok ? r.json() : null).then(c => {
       if (!c || !c[0]) return;
       const [m, y] = new Date(c[0].commit.committer.date).toLocaleDateString('en-US', { timeZone: 'Australia/Adelaide', month: 'numeric', year: 'numeric' }).split('/');
       const el = document.getElementById('cvdate');

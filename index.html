@@ -519,6 +519,13 @@
       text-shadow: 0 1px 6px rgba(0, 0, 0, .9)
     }
 
+    /* Fit the active 16:9 game below the sticky header. The poster stays full width. */
+    .game:has(iframe) {
+      margin-inline: auto;
+      max-width: max(720px, calc((100vh - 96px) * 16 / 9));
+      max-width: max(720px, calc((100dvh - 96px) * 16 / 9))
+    }
+
     .game iframe {
       position: absolute;
       inset: 0;
@@ -1180,7 +1187,8 @@
       const f = document.createElement('iframe');
       f.src = 'lair/'; f.title = 'Yuguo’s Lair'; f.allow = 'fullscreen; autoplay';
       box.replaceChildren(f);
-      f.addEventListener('load', () => f.focus());
+      box.scrollIntoView({ block: 'center', behavior: 'instant' });
+      f.addEventListener('load', () => f.focus({ preventScroll: true }));
       // tell the game when it is scrolled out of view, so it stops drawing (and goes quiet) until it is back
       io = new IntersectionObserver(([en]) => { if (f.contentWindow) f.contentWindow.postMessage(en.isIntersecting ? 'lair:visible' : 'lair:hidden', '*'); }, { threshold: 0.05 });
       io.observe(f);
@@ -1194,7 +1202,15 @@
     // Quit game: close it and put the picture and the Start button back
     addEventListener('message', e => {
       const f = box.querySelector('iframe');
-      if (e.data !== 'lair:quit' || !f || e.source !== f.contentWindow) return;
+      if (!f || e.source !== f.contentWindow || e.origin !== location.origin) return;
+      if (e.data === 'lair:papers' || e.data === 'lair:home') {
+        // Leave the game in place so a visitor can scroll back and resume.
+        const section = document.getElementById(e.data === 'lair:papers' ? 'papers' : 'about');
+        section.scrollIntoView({ block: 'start' });
+        f.blur();
+        return;
+      }
+      if (e.data !== 'lair:quit') return;
       if (io) io.disconnect();
       box.replaceChildren(...poster);
       document.getElementById('start').focus({ preventScroll: true });

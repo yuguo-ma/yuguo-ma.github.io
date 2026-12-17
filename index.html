@@ -482,7 +482,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: brightness(.72);
+      filter: brightness(.94);
       transition: opacity 1.6s ease
     }
 
@@ -495,9 +495,10 @@
       inset: 0;
       display: grid;
       place-items: center;
-      align-content: center;
-      gap: 14px;
-      background: none;
+      align-content: end;
+      gap: clamp(6px, 1vw, 12px);
+      padding: 0 0 4%;
+      background: linear-gradient(transparent 60%, rgba(4, 6, 11, .48));
       border: 0;
       cursor: pointer;
       color: #fff;
@@ -517,6 +518,22 @@
       font-size: 13.5px;
       color: rgba(255, 255, 255, .92);
       text-shadow: 0 1px 6px rgba(0, 0, 0, .9)
+    }
+
+    @media (max-width: 640px) {
+      .game .start {
+        gap: 4px;
+        padding-bottom: 2%
+      }
+
+      .game .start span {
+        padding: 9px 20px;
+        font-size: 14px
+      }
+
+      .game .start small {
+        font-size: 12px
+      }
     }
 
     /* Fit the active 16:9 game below the sticky header. The poster stays full width. */
@@ -963,7 +980,7 @@
         </div>
         <div class="game" id="game">
           <img src="assets/lair.jpg" loading="lazy" decoding="async"
-            alt="A night-time room with glowing machines and Dr Ma standing in a pool of golden light">
+            alt="Dr Ma’s golden projection beside Mark II in the Office, overlooking the coast at night">
           <img class="later" data-src="assets/lair-lab.jpg" alt="">
           <img class="later" data-src="assets/lair-acc.jpg" alt="">
           <button class="start" id="start" type="button" data-goatcounter-click="game-start"
@@ -1179,25 +1196,46 @@
   </footer>
 
   <script>
-    // the game loads only when asked, so the page itself stays light
     const box = document.getElementById('game'), poster = [...box.childNodes];
-    let io = null;
+    const start = document.getElementById('start'), newTab = document.getElementById('newtab');
+    // A brief hover or keyboard focus can warm the browser cache. Scrolling
+    // through the page never starts the renderer or downloads game audio.
+    let io = null, warmTimer, warmed = false;
+    function warmGame() {
+      const connection = navigator.connection;
+      if (warmed || document.hidden || box.querySelector('iframe') ||
+          connection?.saveData || /2g/.test(connection?.effectiveType || '')) return;
+      const hint = document.createElement('link');
+      if (!hint.relList.supports?.('prefetch')) return;
+      warmed = true;
+      hint.rel = 'prefetch';
+      hint.href = newTab.href;
+      document.head.append(hint);
+    }
+    for (const target of [start, newTab]) {
+      target.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse') warmTimer = setTimeout(warmGame, 180);
+      });
+      target.addEventListener('pointerleave', () => clearTimeout(warmTimer));
+      target.addEventListener('pointerdown', () => clearTimeout(warmTimer));
+      target.addEventListener('focus', () => { if (target.matches(':focus-visible')) warmGame(); });
+    }
     const startGame = () => {
       if (box.querySelector('iframe')) return;
       const f = document.createElement('iframe');
-      f.src = 'lair/'; f.title = 'Yuguo’s Lair'; f.allow = 'fullscreen; autoplay';
+      f.src = newTab.href; f.title = 'Yuguo’s Lair'; f.allow = 'fullscreen; autoplay';
       box.replaceChildren(f);
       box.scrollIntoView({ block: 'center', behavior: 'instant' });
-      f.addEventListener('load', () => f.focus({ preventScroll: true }));
+      f.focus({ preventScroll: true });
       // tell the game when it is scrolled out of view, so it stops drawing (and goes quiet) until it is back
       io = new IntersectionObserver(([en]) => { if (f.contentWindow) f.contentWindow.postMessage(en.isIntersecting ? 'lair:visible' : 'lair:hidden', '*'); }, { threshold: 0.05 });
       io.observe(f);
     };
-    document.getElementById('start').addEventListener('click', startGame);
+    start.addEventListener('click', startGame);
     // a new tab for the game, opened by the page so that the game's Quit button can close it again
-    document.getElementById('newtab').addEventListener('click', e => {
+    newTab.addEventListener('click', e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;   // the browser's own ways of opening links still work
-      if (window.open('lair/', '_blank')) e.preventDefault();
+      if (window.open(newTab.href, '_blank')) e.preventDefault();
     });
     // Quit game: close it and put the picture and the Start button back
     addEventListener('message', e => {
@@ -1213,7 +1251,7 @@
       if (e.data !== 'lair:quit') return;
       if (io) io.disconnect();
       box.replaceChildren(...poster);
-      document.getElementById('start').focus({ preventScroll: true });
+      start.focus({ preventScroll: true });
     });
     // copy text; the older route covers browsers without the clipboard API
     const copyText = async t => {
